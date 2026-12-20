@@ -1,0 +1,13 @@
+streamlit>=1.68,<2
+Pillow
+ultralytics
+torch
+torchvision
+opencv-python
+numpy
+PyYAML
+lap>=0.5.12
+python-dotenv
+pydeck
+reportlab
+imageio-ffmpeg

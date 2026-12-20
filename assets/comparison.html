@@ -1,0 +1,26 @@
+<script>
+(() => {
+  // Streamlit rerenders may replace either player. Delegate only within this comparison.
+  window.ccaiPlayback?.abort();
+  const controller = new AbortController();
+  window.ccaiPlayback = controller;
+  for (const event of ["play", "pause", "seeked", "ratechange", "timeupdate"]) {
+    document.addEventListener(event, ({target: player}) => {
+      if (!(player instanceof HTMLVideoElement)) return;
+      const group = player.closest(".st-key-comparison");
+      if (!group) return;
+      const other = [...group.querySelectorAll("video")].find(v => v !== player);
+      if (!other || other.readyState < 1 || other.seeking || player.seeking) return;
+      if (event === "play" || event === "seeked" || (event === "timeupdate" && !player.paused)) {
+        const tolerance = event === "timeupdate" ? 0.45 : 0.08;
+        if (Math.abs(other.currentTime - player.currentTime) > tolerance)
+          other.currentTime = Math.min(player.currentTime, other.duration);
+      }
+      if (event === "play" && other.paused) other.play().catch(() => {});
+      if (event === "pause" && !other.paused) other.pause();
+      if (event === "ratechange" && other.playbackRate !== player.playbackRate)
+        other.playbackRate = player.playbackRate;
+    }, {capture: true, signal: controller.signal});
+  }
+})();
+</script>

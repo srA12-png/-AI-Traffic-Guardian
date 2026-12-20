@@ -1,0 +1,27 @@
+[data-testid="stAppViewContainer"] .block-container {padding-top: 4.75rem; max-width: 1520px;}
+[data-testid="stSidebar"] {border-right: 1px solid #25364D;}
+[data-testid="stSidebar"] h2 {font-size: 1.2rem;}
+.st-key-command_header {background: #111C2E; border: 1px solid #25364D; border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1.15rem;}
+.st-key-command_header h1 {font-size: clamp(1.45rem, 3vw, 2.1rem); padding: 0; letter-spacing: -.035em;}
+.st-key-command_header [data-testid="stCaptionContainer"] p {color: #AAB9CE;}
+.st-key-command_header p {overflow-wrap: anywhere;}
+.st-key-command_header [role="radiogroup"] {flex-wrap: wrap; gap: .4rem .8rem;}
+@media (max-width: 700px) {
+    .st-key-command_header {padding: .9rem 1rem;}
+    .st-key-command_header [data-testid="stHorizontalBlock"] {flex-direction: column;}
+    .st-key-command_header [data-testid="stColumn"] {width: 100%; flex: 0 0 auto;}
+}
+[data-testid="stMetric"] {background: #111C2E; border: 1px solid #25364D; padding: .8rem; border-radius: 12px;}
+[data-testid="stMetricValue"] {color: #38BDF8;}
+[data-testid="stFileUploaderDropzone"] {border: 1px dashed #47728B; border-radius: 12px;}
+.st-key-evidence_gallery [data-testid="stImage"] img {width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #080F1E;}
+[data-testid="stVideo"] {border: 1px solid #25364D; border-radius: 12px; overflow: hidden;}
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {outline: 3px solid #38BDF8 !important; outline-offset: 3px;}
+[data-testid="stCaptionContainer"] p {color: #AAB9CE; overflow-wrap: anywhere;}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important;}
+}
+@media (max-width: 700px) {
+    .st-key-evidence_gallery [data-testid="stHorizontalBlock"] {flex-direction: column;}
+    .st-key-evidence_gallery [data-testid="stColumn"] {width: 100%; flex: 0 0 auto;}
+}
